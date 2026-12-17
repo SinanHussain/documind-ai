@@ -629,6 +629,47 @@ export default function Dashboard() {
       />
 
       <div className="dashboard-layout">
+        <aside className="workspace-sidebar">
+          <div className="sidebar-brand">
+            <div className="brand-mark">D</div>
+            <span>
+              DocuMind <strong>AI</strong>
+            </span>
+          </div>
+
+          <div className="sidebar-label">WORKSPACE</div>
+
+          <nav className="sidebar-nav">
+            <a href="#overview" className="sidebar-nav-link active">
+              <span>⌂</span>
+              Dashboard
+            </a>
+
+            <a href="#documents" className="sidebar-nav-link">
+              <span>▤</span>
+              My Documents
+            </a>
+
+            <a href="#chat" className="sidebar-nav-link">
+              <span>✧</span>
+              AI Assistant
+            </a>
+
+            <a href="#upload" className="sidebar-nav-link">
+              <span>↑</span>
+              Upload Files
+            </a>
+          </nav>
+
+          <div className="sidebar-bottom">
+            <div className="sidebar-help">
+              <span>✦</span>
+              <p>Your documents, understood with AI.</p>
+            </div>
+            <p className="sidebar-version">DOCUMIND AI · WORKSPACE</p>
+          </div>
+        </aside>
+
         <div className="main-panel">
           <header
             className="topbar"
@@ -656,8 +697,8 @@ export default function Dashboard() {
                 flexShrink: 0,
               }}
             >
-              <div className="brand-mark">V</div>
-              <p className="brand-name">ViralLens</p>
+              <div className="brand-mark">D</div>
+              <p className="brand-name">DocuMind AI</p>
             </div>
 
             <div
@@ -677,9 +718,9 @@ export default function Dashboard() {
                   width: "42px",
                   height: "42px",
                   borderRadius: "50%",
-                  border: "1px solid var(--border-color, #34343f)",
-                  background: "var(--card-bg, #20202a)",
-                  color: "inherit",
+                  border: "1px solid #5e4749",
+                  background: "#5e4749",
+                  color: "#ffffff",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -702,16 +743,17 @@ export default function Dashboard() {
                     maxWidth: "calc(100vw - 32px)",
                     padding: "16px",
                     borderRadius: "12px",
-                    background: "var(--card-bg, #20202a)",
-                    border: "1px solid var(--border-color, #34343f)",
-                    boxShadow: "0 12px 32px rgba(0,0,0,0.3)",
+                    background: "#f7faf6",
+                    border: "1px solid #c5d4c2",
+                    boxShadow: "0 12px 32px rgba(94,71,73,0.15)",
                     zIndex: 100,
+                    color: "#34292a",
                   }}
                 >
                   <p
                     style={{
                       fontSize: "12px",
-                      opacity: 0.65,
+                      color: "#796d6e",
                       marginBottom: "7px",
                     }}
                   >
@@ -722,6 +764,7 @@ export default function Dashboard() {
                     style={{
                       fontSize: "14px",
                       fontWeight: 500,
+                      color: "#34292a",
                       overflowWrap: "anywhere",
                       marginBottom: "16px",
                     }}
@@ -732,7 +775,7 @@ export default function Dashboard() {
                   <div
                     style={{
                       height: "1px",
-                      background: "var(--border-color, #34343f)",
+                      background: "#c5d4c2",
                       marginBottom: "12px",
                     }}
                   />
@@ -747,7 +790,7 @@ export default function Dashboard() {
                       border: "none",
                       borderRadius: "8px",
                       background: "transparent",
-                      color: "#f87171",
+                      color: "#b45353",
                       textAlign: "left",
                       fontSize: "14px",
                       cursor: "pointer",
@@ -1086,7 +1129,7 @@ export default function Dashboard() {
                     <div className="answer-heading">
                       <div className="answer-avatar">✦</div>
                       <div>
-                        <p>ViralLens AI</p>
+                        <p>DocuMind AI</p>
                         <span>Answer based on your document</span>
                       </div>
                     </div>
@@ -1171,7 +1214,7 @@ export default function Dashboard() {
             </section>
 
             <footer className="page-footer">
-              <span>ViralLens</span>
+              <span>DocuMind AI</span>
               <span>AI-powered document chat</span>
             </footer>
           </div>

@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ViralLens | Chat With Your Documents",
+  title: "DocuMind AI | Your AI-Powered Document Assistant",
   description:
     "Upload documents, ask questions, and get AI-powered answers with source citations.",
 };

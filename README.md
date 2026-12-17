@@ -1,6 +1,6 @@
-# ViralLens — Chat With Your Documents
+# DocuMind AI — AI-Powered Document Assistant
 
-A full-stack AI-powered document chat application that allows users to upload their documents and ask questions about their contents. Answers are generated using retrieved document context and include source references.
+DocuMind AI is a full-stack AI-powered document assistant that allows users to upload documents and ask questions about their contents. It uses retrieval-augmented generation (RAG) to provide context-aware answers with source references.
 
 ## Features
 
@@ -37,7 +37,7 @@ A full-stack AI-powered document chat application that allows users to upload th
 ## Project Structure
 
 ```text
-virallens-document-chat/
+documind-ai/
 ├── backend/
 │   ├── scripts/
 │   └── src/
@@ -69,7 +69,7 @@ virallens-document-chat/
 
 ```bash
 git clone <your-repository-url>
-cd virallens-document-chat
+cd documind-ai
 ```
 
 ### 2. Install dependencies
@@ -82,9 +82,7 @@ npm install --prefix backend
 
 ### 3. Configure environment variables
 
-Create a `.env` file in the project root.
-
-Add the following variables using your own credentials:
+Create a `.env` file in the project root and add your own credentials:
 
 ```env
 SUPABASE_URL=your_supabase_project_url
@@ -150,7 +148,7 @@ The application is designed to avoid unsupported answers when relevant informati
 - **Separate frontend and backend:** Next.js handles the user interface while Express handles document processing and AI workflows.
 - **Supabase:** Used for authentication, database operations, vector retrieval, and document storage.
 
-## Limitations and Trade-offs
+## Limitations and Future Improvements
 
 - Complex PDF layouts, scanned documents, and table-heavy content may not be extracted with perfect structural accuracy.
 - Retrieval quality depends on document extraction, chunking, embedding quality, and similarity matching.
@@ -158,23 +156,13 @@ The application is designed to avoid unsupported answers when relevant informati
 - The current implementation focuses on document question answering rather than advanced document comparison or collaborative editing.
 - Large documents may require additional processing and performance optimization.
 
-## Not Implemented
+Potential future improvements include:
 
-- OCR for scanned PDFs.
+- OCR support for scanned PDFs.
 - Advanced table reconstruction and layout-aware extraction.
-- Comprehensive evaluation of retrieval accuracy across large document collections.
+- Comprehensive retrieval accuracy evaluation.
 - Automated load and performance testing.
-- A production deployment and monitoring pipeline.
-
-These areas were kept outside the current implementation scope to prioritize the core upload, processing, retrieval, and chat workflow.
-
-## Biggest Risks
-
-1. **Extraction accuracy:** Incorrect extraction, particularly from complex tables, can affect downstream answers.
-2. **Retrieval quality:** Relevant information may not always appear among the retrieved chunks.
-3. **Answer reliability:** The language model may produce incomplete or unsupported responses despite contextual instructions.
-4. **Privacy and deletion:** Production use requires thorough verification of database policies, storage deletion, derived data cleanup, and access controls.
-5. **Scalability:** Large files and concurrent processing require further performance testing.
+- Production deployment and monitoring.
 
 ## Verification
 
@@ -193,10 +181,6 @@ These checks are development tests, not a substitute for a complete security aud
 
 ## AI-Assisted Development
 
-AI coding assistance was used during development for implementation support, debugging, and exploring solutions. The final code and behavior were tested through local builds and manual application workflows.
+AI coding assistance was used during development for implementation support, debugging, and exploring solutions. Suggestions were reviewed and checked through local builds and manual application workflows.
 
-See `AI_WORKFLOW.md` for details about the ChatGPT-assisted development workflow and verification process.
-
----
-
-Built as part of the ViralLens take-home assignment: **Chat With Your Documents**.
+See `AI_WORKFLOW.md` for more details.

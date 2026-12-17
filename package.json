@@ -1,8 +1,8 @@
 
 {
-  "name": "virallens-document-chat",
+  "name": "documind-ai",
   "version": "1.0.0",
-  "description": "ViralLens - Chat With Your Documents",
+  "description": "DocuMind AI - Your AI-powered document assistant",
   "scripts": {
     "dev": "concurrently \"npm run dev --prefix frontend\" \"npm run dev --prefix backend\"",
     "build": "npm run build --prefix frontend && npm run build --prefix backend"

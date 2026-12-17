@@ -29,7 +29,7 @@ app.use(express.json());
 app.get("/health", (_req, res) => {
   res.status(200).json({
     status: "success",
-    message: "ViralLens backend is running!",
+    message: "DocuMind AI backend is running!",
   });
 });
 
@@ -38,5 +38,5 @@ app.use("/api/documents", documentsRouter);
 
 // Start server
 app.listen(PORT, () => {
-  console.log(`ViralLens backend running at http://localhost:${PORT}`);
+  console.log(`DocuMind AI backend running at http://localhost:${PORT}`);
 });
