@@ -1,17 +1,17 @@
 # DocuMind AI — AI-Powered Document Assistant
 
-DocuMind AI is a full-stack AI-powered document assistant that allows users to upload documents and ask questions about their contents. It uses retrieval-augmented generation (RAG) to provide context-aware answers with source references.
+DocuMind AI is a full-stack AI-powered document assistant that enables users to upload PDF and DOCX files and ask questions about their contents. Built using Retrieval-Augmented Generation (RAG), it retrieves relevant document content to generate context-aware answers with source references.
 
 ## Features
 
-- User authentication and private document access.
-- Upload and process PDF and DOCX documents.
-- Extract document text and divide it into searchable chunks.
-- Generate embeddings and retrieve relevant document sections.
-- Ask questions using a retrieval-augmented generation (RAG) workflow.
-- Display source references alongside answers.
-- Support document versions so updated documents can replace previous context.
-- Delete documents through the application.
+- **User Authentication:** Secure authentication and private, user-specific document access.
+- **Document Upload:** Upload and process PDF and DOCX documents.
+- **Text Extraction:** Extract document content and divide it into searchable chunks.
+- **Semantic Search:** Generate embeddings and retrieve relevant document sections.
+- **AI-Powered Q&A:** Ask questions about uploaded documents using a RAG workflow.
+- **Source References:** Display relevant source references alongside generated answers.
+- **Document Versioning:** Replace previous document context when updated versions are processed.
+- **Document Management:** View and delete uploaded documents.
 
 ## Tech Stack
 
@@ -20,7 +20,7 @@ DocuMind AI is a full-stack AI-powered document assistant that allows users to u
 - React 19
 - TypeScript
 - Tailwind CSS
-- Supabase JavaScript client
+- Supabase JavaScript Client
 
 ### Backend
 - Node.js
@@ -65,14 +65,14 @@ documind-ai/
 - Gemini API credentials
 - OpenAI API credentials
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/SinanHussain/documind-ai.git
 cd documind-ai
 ```
 
-### 2. Install dependencies
+### 2. Install Dependencies
 
 ```bash
 npm install
@@ -80,9 +80,11 @@ npm install --prefix frontend
 npm install --prefix backend
 ```
 
-### 3. Configure environment variables
+### 3. Configure Environment Variables
 
-Create a `.env` file in the project root and add your own credentials:
+Create the required environment files and configure your credentials.
+
+Example:
 
 ```env
 SUPABASE_URL=your_supabase_project_url
@@ -91,11 +93,13 @@ OPENAI_API_KEY=your_openai_api_key
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Never commit `.env` or expose API keys in source code.
+Make sure each variable is placed in the environment file expected by the corresponding application.
 
-### 4. Start the application
+**Security:** Never commit `.env` files or expose API keys in source code.
 
-From the project root, run:
+### 4. Run the Application
+
+From the project root, execute:
 
 ```bash
 npm run dev
@@ -106,9 +110,9 @@ This starts both applications:
 - Frontend: http://localhost:3000
 - Backend: http://localhost:5000
 
-If port 3000 is already occupied, stop the existing Next.js process before starting another development server.
+If port 3000 or 5000 is already occupied, stop the process using that port before restarting the application.
 
-### 5. Build the application
+### 5. Build the Application
 
 From the project root:
 
@@ -116,7 +120,7 @@ From the project root:
 npm run build
 ```
 
-This builds the frontend and backend.
+This runs the configured production build scripts for the frontend and backend.
 
 ## How It Works
 
@@ -132,55 +136,4 @@ This builds the frontend and backend.
 ### Question Answering
 
 1. The authenticated user asks a question about a document.
-2. The backend retrieves relevant chunks using vector similarity search.
-3. Retrieved content is supplied to the language model as context.
-4. The model generates an answer grounded in the retrieved content.
-5. Source references are returned with the answer.
-
-The application is designed to avoid unsupported answers when relevant information cannot be found in the available document context.
-
-## Architecture and Design Decisions
-
-- **Retrieval-augmented generation:** Answers use retrieved document content rather than relying only on the language model's general knowledge.
-- **Source references:** Retrieved document sections are associated with answers to improve transparency.
-- **User-scoped access:** Authentication and user-specific database access are used to separate document data.
-- **Version-aware processing:** Document versions are tracked to prevent outdated content from remaining the active retrieval context.
-- **Separate frontend and backend:** Next.js handles the user interface while Express handles document processing and AI workflows.
-- **Supabase:** Used for authentication, database operations, vector retrieval, and document storage.
-
-## Limitations and Future Improvements
-
-- Complex PDF layouts, scanned documents, and table-heavy content may not be extracted with perfect structural accuracy.
-- Retrieval quality depends on document extraction, chunking, embedding quality, and similarity matching.
-- Answers may be incomplete when relevant information is not successfully extracted or retrieved.
-- The current implementation focuses on document question answering rather than advanced document comparison or collaborative editing.
-- Large documents may require additional processing and performance optimization.
-
-Potential future improvements include:
-
-- OCR support for scanned PDFs.
-- Advanced table reconstruction and layout-aware extraction.
-- Comprehensive retrieval accuracy evaluation.
-- Automated load and performance testing.
-- Production deployment and monitoring.
-
-## Verification
-
-The following workflows were manually tested during development:
-
-- Application startup with frontend and backend.
-- Frontend and backend production builds.
-- Document upload and processing.
-- Document question answering with source references.
-- Questions about information not present in the document.
-- Updated document versions and retrieval of updated content.
-- Separate user accounts showing separate document lists.
-- Document deletion through the application.
-
-These checks are development tests, not a substitute for a complete security audit or production-scale evaluation.
-
-## AI-Assisted Development
-
-AI coding assistance was used during development for implementation support, debugging, and exploring solutions. Suggestions were reviewed and checked through local builds and manual application workflows.
-
-See `AI_WORKFLOW.md` for more details.
+2.
